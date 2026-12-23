@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | 5D Design Studio</title>
+<meta name="claude:search" content="Website for 5D Design Studio, a studio offering coordinated architecture, interior, landscape and MEP design. Visitors read the 5D design method, fixed-fee stages and deliverables, browse a filterable portfolio, watch a showreel and send a project brief. Deep green and light grey palette with a brushed-metal logo, like a professional architecture firm's site.">
+<meta name="description" content="Send 5D Design Studio your brief and receive a fixed-fee quotation for architecture, interior, landscape or MEP design.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="5D Design Studio">
+<meta property="og:title" content="Contact | 5D Design Studio">
+<meta property="og:description" content="Send 5D Design Studio your brief and receive a fixed-fee quotation for architecture, interior, landscape or MEP design.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#072b26">
+<link rel="icon" href="assets/brand/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="5D Design Studio, home">
+      <img class="brand-mark" src="assets/brand/mark.png" alt="" width="54" height="40">
+      <span class="brand-text"><span class="brand-name">5D Design Studio</span><span class="brand-sub">Design Beyond Dimensions</span></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul><li><a href="index.html">Home</a></li><li class="nav-key"><a href="about.html">About Us</a></li><li class="nav-key"><a href="approach.html">5D Method</a></li><li><a href="services.html">Services</a></li><li><a href="sectors.html">Sectors</a></li><li><a href="projects.html">Portfolio</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul>
+      <a class="btn btn-metal nav-cta" href="contact.html">Send your brief<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
+      <span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero dark">
+  <div class="wrap page-hero-inner">
+    <p class="eyebrow"><span aria-hidden="true"></span>Next steps</p>
+    <h1 class="display reveal">Start with a brief. Receive a clear quotation</h1>
+    <p class="page-lead reveal">Tell us about your project. We will arrange an intro call to clarify scope, stages and expectations, then send a fixed-fee quotation in writing.</p>
+  </div>
+  
+</section>
+<section class="section contact-section">
+  <div class="wrap">
+    <ol class="next-steps next-steps-light"><li class="reveal"><span class="step-badge">1</span><div><h2 class="h3">Send us your brief</h2><p>Project type, location, and any drawings or photos you have.</p></div></li><li class="reveal"><span class="step-badge">2</span><div><h2 class="h3">Intro call</h2><p>We clarify scope, stages and expectations.</p></div></li><li class="reveal"><span class="step-badge">3</span><div><h2 class="h3">Fixed-fee quotation</h2><p>Scope, deliverables and fee, in writing.</p></div></li></ol>
+  </div>
+  <div class="wrap contact-grid">
+    <form class="inquiry" action="api/inquiry" method="post" enctype="multipart/form-data" novalidate data-inquiry>
+      <h2 class="h3">Send us your brief</h2>
+      <p class="muted form-intro">Fields marked <span aria-hidden="true">*</span><span class="sr">with an asterisk</span> are required.</p>
+      <div class="field-grid">
+        <div class="field"><label for="f-name">Full name <span aria-hidden="true">*</span></label><input id="f-name" name="fullName" autocomplete="name" required maxlength="120"></div>
+        <div class="field"><label for="f-company">Company / organization</label><input id="f-company" name="company" autocomplete="organization" maxlength="160"></div>
+        <div class="field"><label for="f-email">Email address <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+        <div class="field"><label for="f-phone">Phone / WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        <div class="field"><label for="f-sector">Project type <span aria-hidden="true">*</span></label><select id="f-sector" name="sector" required><option value="">Select a type</option><option>Offices</option><option>Retail</option><option>F&amp;B</option><option>Hospitality</option><option>Villas &amp; apartments</option><option>Landscape schemes</option><option>Other</option></select></div>
+        <div class="field"><label for="f-location">Project location</label><input id="f-location" name="location" maxlength="160" placeholder="City, country"></div>
+        <div class="field"><label for="f-area">Estimated project area</label><input id="f-area" name="area" maxlength="60" placeholder="For example, 850 m²"></div>
+        <div class="field"><label for="f-budget">Project budget (optional)</label><input id="f-budget" name="budget" maxlength="80"></div>
+      </div>
+      <fieldset class="field checks">
+        <legend>Required services <span aria-hidden="true">*</span></legend>
+        <label class="check"><input type="checkbox" name="services" value="Architecture" id="f-svc-0"><span>Architecture</span></label><label class="check"><input type="checkbox" name="services" value="Interior" id="f-svc-1"><span>Interior</span></label><label class="check"><input type="checkbox" name="services" value="Landscape" id="f-svc-2"><span>Landscape</span></label><label class="check"><input type="checkbox" name="services" value="MEP" id="f-svc-3"><span>MEP</span></label><label class="check"><input type="checkbox" name="services" value="All four disciplines" id="f-svc-4"><span>All four disciplines</span></label>
+      </fieldset>
+      <div class="field"><label for="f-desc">Project brief <span aria-hidden="true">*</span></label><textarea id="f-desc" name="description" rows="6" required minlength="20" maxlength="5000" placeholder="Project type, location, current stage, timeline, and anything else we should know."></textarea></div>
+      <div class="field"><label for="f-file">Drawings or photos (optional)</label><input id="f-file" name="attachment" type="file" accept=".pdf,.jpg,.jpeg,.png,.zip"><p class="hint">PDF, JPG, PNG or ZIP, up to 10 MB.</p></div>
+      <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="form-error" role="alert" data-form-error hidden></p>
+      <button class="btn btn-solid" type="submit" data-submit>Send your brief<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <p class="hint">Your details are used only to respond to this brief.</p>
+    </form>
+    <div class="form-success" data-form-success hidden tabindex="-1">
+      <h2 class="h3">Thank you. Your brief has been sent.</h2>
+      <p>We will be in touch to arrange an intro call.</p>
+      <a class="btn btn-outline" href="projects.html">Explore the portfolio<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </div>
+    <aside class="contact-details" id="contact-details" aria-label="Contact details">
+      <div><p class="label-caps">Contact</p><p>Eng. Nour Bahgat</p></div>
+      <div><p class="label-caps">Email</p><p><a href="mailto:nourbahgat@gmail.com">nourbahgat@gmail.com</a></p></div>
+      <div><p class="label-caps">Phone / WhatsApp</p><p><a href="tel:+201001516081">+20 100 151 6081</a><br><a href="https://wa.me/201001516081" target="_blank" rel="noopener">Message on WhatsApp</a></p></div>
+      <div><p class="label-caps">Studio</p><p>Egypt</p><p class="muted">Sunday to Thursday, 9:00 to 18:00</p></div>
+      <div><p class="label-caps">Follow</p><ul class="social"><li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a></li></ul></div>
+      <div class="contact-logo"><img src="assets/brand/logo-full.png" alt="" loading="lazy"></div>
+    </aside>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="5D Design Studio, home">
+      <img class="brand-mark" src="assets/brand/mark.png" alt="" width="54" height="40">
+      <span class="brand-text"><span class="brand-name">5D Design Studio</span><span class="brand-sub">Design Beyond Dimensions</span></span>
+    </a>
+      <p class="footer-disc">Architecture · Interiors · Landscape · MEP</p>
+    </div>
+    <div class="footer-cols">
+      <div><h2>The studio</h2><ul><li><a href="about.html">About Us</a></li><li><a href="approach.html">5D Method</a></li><li><a href="projects.html">Portfolio</a></li></ul></div>
+      <div><h2>Expertise</h2><ul><li><a href="services.html">Services</a></li><li><a href="sectors.html">Sectors</a></li><li><a href="contact.html">Send your brief</a></li></ul></div>
+      <div><h2>Contact</h2><ul>
+        <li>Eng. Nour Bahgat</li>
+        <li><a href="mailto:nourbahgat@gmail.com">nourbahgat@gmail.com</a></li>
+        <li><a href="tel:+201001516081">+20 100 151 6081</a></li>
+        <li><a href="https://wa.me/201001516081" rel="noopener" target="_blank">WhatsApp</a></li>
+        <li class="muted">Egypt</li>
+      </ul></div>
+      <div><h2>Follow</h2><ul><li><a href="https://www.instagram.com/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.linkedin.com/" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://www.behance.net/" rel="noopener" target="_blank">Behance</a></li><li><a href="https://www.pinterest.com/" rel="noopener" target="_blank">Pinterest</a></li></ul></div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 5D Design Studio. All rights reserved.</p>
+    <p>Egypt · KSA · UAE</p>
+  </div>
+</footer>
+<script src="assets/main.js" defer></script>
+</body>
+</html>
