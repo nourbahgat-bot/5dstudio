@@ -227,7 +227,6 @@
     const success = document.querySelector('[data-form-success]');
     const errorBox = form.querySelector('[data-form-error]');
     const submit = form.querySelector('[data-submit]');
-    const MAX_FILE = 10 * 1024 * 1024;
     const DRAFT = 'inquiryDraft';
 
     const msgFor = (el) => {
@@ -265,13 +264,10 @@
       if (!form.querySelectorAll('input[name="services"]:checked').length) errors.services = 'Please choose at least one service.';
       if (v('description').length < 20) errors.description = 'Please describe the project in at least 20 characters.';
       if (v('phone') && !/^[+()\d\s.-]{6,40}$/.test(v('phone'))) errors.phone = 'Please enter a valid phone number.';
-      const f = form.elements.attachment.files[0];
-      if (f && f.size > MAX_FILE) errors.attachment = 'The file is larger than 10 MB.';
-      if (f && !/\.(pdf|jpe?g|png|zip)$/i.test(f.name)) errors.attachment = 'Please attach a PDF, JPG, PNG or ZIP file.';
       return errors;
     };
     const showErrors = (errors) => {
-      ['fullName', 'email', 'sector', 'description', 'phone', 'attachment'].forEach((n) => setError(form.elements[n], errors[n]));
+      ['fullName', 'email', 'sector', 'description', 'phone'].forEach((n) => setError(form.elements[n], errors[n]));
       setError(form.querySelector('input[name="services"]'), errors.services);
       const first = Object.keys(errors)[0];
       if (first) {
@@ -301,38 +297,37 @@
       } catch (e) {}
     });
 
-    form.addEventListener('submit', async (e) => {
+    // GitHub Pages has no server, so the brief opens in the visitor's own email app, addressed to the studio.
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       errorBox.hidden = true;
+      if (form.elements.website && form.elements.website.value) return;
       const errors = validate();
       showErrors(errors);
       if (Object.keys(errors).length) return;
-      submit.disabled = true;
-      const label = submit.firstChild.textContent;
-      submit.firstChild.textContent = 'Sending… ';
+      const v = (n) => (form.elements[n].value || '').trim();
+      const services = [...form.querySelectorAll('input[name="services"]:checked')].map((b) => b.value).join(', ');
+      const lines = [
+        ['Full name', v('fullName')],
+        ['Company / organization', v('company')],
+        ['Email', v('email')],
+        ['Phone / WhatsApp', v('phone')],
+        ['Project type', v('sector')],
+        ['Project location', v('location')],
+        ['Estimated project area', v('area')],
+        ['Project budget', v('budget')],
+        ['Required services', services],
+      ].filter(([, val]) => val).map(([k, val]) => `${k}: ${val}`);
+      const body = `${lines.join('\n')}\n\nProject brief:\n${v('description')}\n`;
+      const subject = `Project brief: ${v('sector')}${v('location') ? ' in ' + v('location') : ''} (${v('fullName')})`;
+      const to = (form.getAttribute('action') || '').replace(/^mailto:/i, '') || 'nourbahgat@gmail.com';
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       try {
-        const res = await fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data.ok) {
-          try {
-            localStorage.removeItem(DRAFT);
-          } catch (err) {}
-          form.reset();
-          form.hidden = true;
-          success.hidden = false;
-          success.focus();
-          return;
-        }
-        if (data.errors) showErrors(data.errors);
-        throw new Error(data.message || 'The inquiry could not be sent.');
-      } catch (err) {
-        const email = document.querySelector('.contact-details a[href^="mailto:"]');
-        errorBox.textContent = `${err.message && err.message !== 'Failed to fetch' ? err.message : 'The inquiry could not be sent.'} Your details are kept on this page, so please try again, or email us at ${email ? email.textContent : 'our studio address'}.`;
-        errorBox.hidden = false;
-      } finally {
-        submit.disabled = false;
-        submit.firstChild.textContent = label;
-      }
+        localStorage.removeItem(DRAFT);
+      } catch (err) {}
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
     });
   }
 }
