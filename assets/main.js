@@ -1,6 +1,11 @@
 {
   const doc = document.documentElement;
   doc.classList.add('js');
+  /* Open the home page at the top, not where the last visit left off */
+  if (document.querySelector('[data-hero]') && !location.hash) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+  }
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Header: overlay state, hide on scroll down, mobile menu ---------- */
