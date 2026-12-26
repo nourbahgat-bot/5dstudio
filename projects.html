@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=4">
+<link rel="stylesheet" href="assets/styles.css?v=5">
 
 </head>
 <body>
@@ -46,18 +46,15 @@
   </div>
   
 </section>
-<section class="section projects-index" data-projects>
+<nav class="subnav" aria-label="Portfolio sections"><div class="wrap subnav-inner"><a href="#architecture">Architecture</a><a href="#interior">Interior</a><a href="#landscape">Landscape</a></div></nav>
+<section class="section portfolio-section" id="architecture" aria-labelledby="architecture-title">
   <div class="wrap">
-    <div class="filters" role="group" aria-label="Filter projects">
-      <div class="filter-row"><span class="filter-label" id="f-sector">Type</span><div class="chips" role="group" aria-labelledby="f-sector"><button type="button" class="chip" data-filter-group="sector" data-filter="Residential" data-hash="residential" aria-pressed="false">Residential</button><button type="button" class="chip" data-filter-group="sector" data-filter="Retail &amp; F&amp;B" data-hash="retail-and-fandb" aria-pressed="false">Retail &amp; F&amp;B</button><button type="button" class="chip" data-filter-group="sector" data-filter="Hospitality &amp; leisure" data-hash="hospitality-and-leisure" aria-pressed="false">Hospitality &amp; leisure</button><button type="button" class="chip" data-filter-group="sector" data-filter="Education" data-hash="education" aria-pressed="false">Education</button></div></div>
-      <div class="filter-row"><span class="filter-label" id="f-disc">Discipline</span><div class="chips" role="group" aria-labelledby="f-disc"><button type="button" class="chip" data-filter-group="discipline" data-filter="Architecture" data-hash="architecture" aria-pressed="false">Architecture</button><button type="button" class="chip" data-filter-group="discipline" data-filter="Interior" data-hash="interior" aria-pressed="false">Interior</button><button type="button" class="chip" data-filter-group="discipline" data-filter="Landscape" data-hash="landscape" aria-pressed="false">Landscape</button></div></div>
-      <div class="filter-status"><p aria-live="polite" data-count>9 projects</p><button type="button" class="text-btn" data-filter-reset hidden>Show all projects</button></div>
-    </div>
+    <div class="portfolio-head"><h2 class="eyebrow" id="architecture-title"><span aria-hidden="true"></span>Architecture</h2><p class="portfolio-count">6 projects</p></div>
     <div class="card-grid projects-grid"><article class="card" data-sectors="Retail &amp; F&amp;B" data-disciplines="Architecture|Interior">
   <a href="projects/mall-court.html" class="card-link">
     <div class="card-media"><img class="cover is-active" src="assets/photos/portfolio01.jpg" alt="Mall Court" loading="lazy" decoding="async"></div>
     <div class="card-body">
-      <p class="card-cat">Architecture &amp; Interior</p>
+      <p class="card-cat">Architecture</p>
       <h3>Mall Court</h3>
       <p class="card-meta">Retail &amp; F&amp;B</p>
     </div>
@@ -66,7 +63,7 @@
   <a href="projects/nile-cruise-boat.html" class="card-link">
     <div class="card-media" data-card-slides><img class="cover card-slide is-active" src="assets/photos/portfolio02.jpg" alt="Cruise Boat Interior" loading="lazy" decoding="async"><img class="cover card-slide" src="assets/photos/portfolio03.jpg" alt="" loading="lazy" decoding="async"><img class="cover card-slide is-plan" src="assets/photos/portfolio04.jpg" alt="" loading="lazy" decoding="async"><img class="cover card-slide is-plan" src="assets/photos/portfolio05.jpg" alt="" loading="lazy" decoding="async"><span class="card-dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i></span></div>
     <div class="card-body">
-      <p class="card-cat">Interior &amp; Deck Design</p>
+      <p class="card-cat">Architecture</p>
       <h3>Cruise Boat Interior</h3>
       <p class="card-meta">Hospitality &amp; leisure, Retail &amp; F&amp;B</p>
     </div>
@@ -75,18 +72,9 @@
   <a href="projects/mediterranean-villa.html" class="card-link">
     <div class="card-media" data-card-slides><img class="cover card-slide is-active" src="assets/photos/portfolio06.jpg" alt="Villa Exterior Design" loading="lazy" decoding="async"><img class="cover card-slide" src="assets/photos/portfolio07.jpg" alt="" loading="lazy" decoding="async"><span class="card-dots" aria-hidden="true"><i class="is-active"></i><i></i></span></div>
     <div class="card-body">
-      <p class="card-cat">Architecture &amp; Landscape</p>
+      <p class="card-cat">Architecture</p>
       <h3>Villa Exterior Design</h3>
       <p class="card-meta">Residential</p>
-    </div>
-  </a>
-</article><article class="card" data-sectors="Hospitality &amp; leisure" data-disciplines="Landscape">
-  <a href="projects/club-swimming-pool.html" class="card-link">
-    <div class="card-media" data-card-slides><img class="cover card-slide is-active" src="assets/photos/portfolio09.jpg" alt="Swimming Pool" loading="lazy" decoding="async"><img class="cover card-slide" src="assets/photos/portfolio10.jpg" alt="" loading="lazy" decoding="async"><span class="card-dots" aria-hidden="true"><i class="is-active"></i><i></i></span></div>
-    <div class="card-body">
-      <p class="card-cat">Landscape Design</p>
-      <h3>Swimming Pool</h3>
-      <p class="card-meta">Hospitality &amp; leisure</p>
     </div>
   </a>
 </article><article class="card" data-sectors="Residential" data-disciplines="Architecture">
@@ -95,24 +83,6 @@
     <div class="card-body">
       <p class="card-cat">Architecture</p>
       <h3>Villa Facade Design</h3>
-      <p class="card-meta">Residential</p>
-    </div>
-  </a>
-</article><article class="card" data-sectors="Residential" data-disciplines="Landscape">
-  <a href="projects/villa-garden-free-form-pool.html" class="card-link">
-    <div class="card-media"><img class="cover is-active" src="assets/photos/portfolio12.jpg" alt="Villa Pool Deck" loading="lazy" decoding="async"></div>
-    <div class="card-body">
-      <p class="card-cat">Landscape Design</p>
-      <h3>Villa Pool Deck</h3>
-      <p class="card-meta">Residential</p>
-    </div>
-  </a>
-</article><article class="card" data-sectors="Residential" data-disciplines="Landscape">
-  <a href="projects/residential-villa-landscape.html" class="card-link">
-    <div class="card-media"><img class="cover is-active" src="assets/photos/portfolio11.jpg" alt="Villa Landscape" loading="lazy" decoding="async"></div>
-    <div class="card-body">
-      <p class="card-cat">Landscape Design</p>
-      <h3>Villa Landscape</h3>
       <p class="card-meta">Residential</p>
     </div>
   </a>
@@ -135,7 +105,72 @@
     </div>
   </a>
 </article></div>
-    <div class="empty" data-empty hidden><p>No projects match both filters.</p><button type="button" class="btn btn-outline" data-filter-reset>Show all projects</button></div>
+  </div>
+</section>
+<section class="section portfolio-section tone" id="interior" aria-labelledby="interior-title">
+  <div class="wrap">
+    <div class="portfolio-head"><h2 class="eyebrow" id="interior-title"><span aria-hidden="true"></span>Interior</h2><p class="portfolio-count">2 projects</p></div>
+    <div class="card-grid projects-grid"><article class="card" data-sectors="Retail &amp; F&amp;B" data-disciplines="Architecture|Interior">
+  <a href="projects/mall-court.html" class="card-link">
+    <div class="card-media"><img class="cover is-active" src="assets/photos/portfolio01.jpg" alt="Mall Court" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">Interior</p>
+      <h3>Mall Court</h3>
+      <p class="card-meta">Retail &amp; F&amp;B</p>
+    </div>
+  </a>
+</article><article class="card" data-sectors="Hospitality &amp; leisure|Retail &amp; F&amp;B" data-disciplines="Interior|Architecture">
+  <a href="projects/nile-cruise-boat.html" class="card-link">
+    <div class="card-media" data-card-slides><img class="cover card-slide is-active" src="assets/photos/portfolio02.jpg" alt="Cruise Boat Interior" loading="lazy" decoding="async"><img class="cover card-slide" src="assets/photos/portfolio03.jpg" alt="" loading="lazy" decoding="async"><img class="cover card-slide is-plan" src="assets/photos/portfolio04.jpg" alt="" loading="lazy" decoding="async"><img class="cover card-slide is-plan" src="assets/photos/portfolio05.jpg" alt="" loading="lazy" decoding="async"><span class="card-dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i></span></div>
+    <div class="card-body">
+      <p class="card-cat">Interior</p>
+      <h3>Cruise Boat Interior</h3>
+      <p class="card-meta">Hospitality &amp; leisure, Retail &amp; F&amp;B</p>
+    </div>
+  </a>
+</article></div>
+  </div>
+</section>
+<section class="section portfolio-section" id="landscape" aria-labelledby="landscape-title">
+  <div class="wrap">
+    <div class="portfolio-head"><h2 class="eyebrow" id="landscape-title"><span aria-hidden="true"></span>Landscape</h2><p class="portfolio-count">4 projects</p></div>
+    <div class="card-grid projects-grid"><article class="card" data-sectors="Residential" data-disciplines="Architecture|Landscape">
+  <a href="projects/mediterranean-villa.html" class="card-link">
+    <div class="card-media" data-card-slides><img class="cover card-slide is-active" src="assets/photos/portfolio06.jpg" alt="Villa Exterior Design" loading="lazy" decoding="async"><img class="cover card-slide" src="assets/photos/portfolio07.jpg" alt="" loading="lazy" decoding="async"><span class="card-dots" aria-hidden="true"><i class="is-active"></i><i></i></span></div>
+    <div class="card-body">
+      <p class="card-cat">Landscape</p>
+      <h3>Villa Exterior Design</h3>
+      <p class="card-meta">Residential</p>
+    </div>
+  </a>
+</article><article class="card" data-sectors="Hospitality &amp; leisure" data-disciplines="Landscape">
+  <a href="projects/club-swimming-pool.html" class="card-link">
+    <div class="card-media" data-card-slides><img class="cover card-slide is-active" src="assets/photos/portfolio09.jpg" alt="Swimming Pool" loading="lazy" decoding="async"><img class="cover card-slide" src="assets/photos/portfolio10.jpg" alt="" loading="lazy" decoding="async"><span class="card-dots" aria-hidden="true"><i class="is-active"></i><i></i></span></div>
+    <div class="card-body">
+      <p class="card-cat">Landscape</p>
+      <h3>Swimming Pool</h3>
+      <p class="card-meta">Hospitality &amp; leisure</p>
+    </div>
+  </a>
+</article><article class="card" data-sectors="Residential" data-disciplines="Landscape">
+  <a href="projects/villa-garden-free-form-pool.html" class="card-link">
+    <div class="card-media"><img class="cover is-active" src="assets/photos/portfolio12.jpg" alt="Villa Pool Deck" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">Landscape</p>
+      <h3>Villa Pool Deck</h3>
+      <p class="card-meta">Residential</p>
+    </div>
+  </a>
+</article><article class="card" data-sectors="Residential" data-disciplines="Landscape">
+  <a href="projects/residential-villa-landscape.html" class="card-link">
+    <div class="card-media"><img class="cover is-active" src="assets/photos/portfolio11.jpg" alt="Villa Landscape" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">Landscape</p>
+      <h3>Villa Landscape</h3>
+      <p class="card-meta">Residential</p>
+    </div>
+  </a>
+</article></div>
   </div>
 </section>
 <section class="section film" aria-labelledby="film-title">
@@ -190,6 +225,6 @@
     <p>Egypt · KSA · UAE</p>
   </div>
 </footer>
-<script src="assets/main.js?v=4" defer></script>
+<script src="assets/main.js?v=5" defer></script>
 </body>
 </html>

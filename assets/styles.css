@@ -123,8 +123,8 @@ button { font: inherit; color: inherit; }
 .hero-copy p { color: rgba(242, 244, 243, 0.86); }
 .hero-foot { position: relative; z-index: 3; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 28px; }
 .hero-dots { display: flex; gap: 22px; flex-wrap: wrap; }
-.hero-dots button { background: none; border: 0; padding: 10px 0; cursor: pointer; display: grid; gap: 10px; text-align: left; color: rgba(242, 244, 243, 0.65); font-size: 13.5px; }
-.hero-dots button[aria-current] { color: var(--white); }
+.hero-dots button, .hero-dots a { background: none; border: 0; padding: 10px 0; cursor: pointer; display: grid; gap: 10px; text-align: left; color: rgba(242, 244, 243, 0.65); font-size: 13.5px; }
+.hero-dots button[aria-current], .hero-dots a[aria-current], .hero-dots a:hover { color: var(--white); }
 .dot-bar { display: block; width: 100px; height: 2px; background: rgba(242, 244, 243, 0.25); overflow: hidden; }
 .dot-bar i { display: block; height: 100%; width: 100%; background: var(--grey3); transform: scaleX(0); transform-origin: left; }
 .hero-dots button[aria-current] .dot-bar i { animation: progress var(--slide-ms, 6500ms) linear forwards; }
@@ -544,3 +544,12 @@ body.header-hidden .subnav { top: 0; }
 .card-dots i { width: 18px; height: 3px; background: rgba(255, 255, 255, 0.5); transition: background 0.3s, width 0.3s; }
 .card-dots i.is-active { background: var(--white); width: 30px; }
 .card-slide.is-plan { object-fit: contain; background: var(--g900); padding: 12px; }
+
+/* v5: one key box on the home page; hero labels are links; portfolio by discipline */
+.hero-dots a { text-decoration: none; }
+.key-grid-single { grid-template-columns: minmax(0, 1fr); }
+.portfolio-section { scroll-margin-top: calc(var(--header-h) + 52px); }
+.portfolio-section + .portfolio-section { padding-top: clamp(48px, 6vw, 88px); }
+.portfolio-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: clamp(24px, 3vw, 40px); }
+.portfolio-head .eyebrow { margin-bottom: 0; }
+.portfolio-count { color: var(--muted); font-size: 15px; }
