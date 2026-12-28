@@ -553,3 +553,11 @@ body.header-hidden .subnav { top: 0; }
 .portfolio-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: clamp(24px, 3vw, 40px); }
 .portfolio-head .eyebrow { margin-bottom: 0; }
 .portfolio-count { color: var(--muted); font-size: 15px; }
+
+/* v7: floor plans and garden plans are shown whole, on white */
+.card-slide.is-sheet { object-fit: contain; background: var(--white); padding: 12px; }
+.card-media:has(.is-sheet.is-active) .card-dots i { background: rgba(7, 43, 38, 0.22); }
+.card-media:has(.is-sheet.is-active) .card-dots i.is-active { background: var(--g700); }
+.gallery-grid .is-wide { grid-column: 1 / -1; }
+.project-cover.is-sheet { background: var(--white); }
+.project-cover.is-sheet img { object-fit: contain; padding: clamp(10px, 1.6vw, 24px); }
