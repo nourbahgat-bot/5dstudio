@@ -123,79 +123,6 @@
     });
   }
 
-  /* ---------- Project filters ---------- */
-  const projectsEl = document.querySelector('[data-projects]');
-  if (projectsEl) {
-    const chips = [...projectsEl.querySelectorAll('[data-filter]')];
-    const cards = [...projectsEl.querySelectorAll('.card')];
-    const countEl = projectsEl.querySelector('[data-count]');
-    const emptyEl = projectsEl.querySelector('[data-empty]');
-    const resetBtns = projectsEl.querySelectorAll('[data-filter-reset]');
-    const state = { sector: '', discipline: '' };
-    const KEY = 'projectFilters';
-
-    const apply = () => {
-      let shown = 0;
-      cards.forEach((c) => {
-        const okS = !state.sector || c.dataset.sectors.split('|').includes(state.sector);
-        const okD = !state.discipline || c.dataset.disciplines.split('|').includes(state.discipline);
-        const show = okS && okD;
-        if (show && c.hidden) {
-          c.classList.remove('is-entering');
-          void c.offsetWidth;
-          c.classList.add('is-entering');
-        }
-        c.hidden = !show;
-        if (show) {
-          shown++;
-          c.querySelectorAll('.reveal-img, .reveal').forEach((r) => r.classList.add('is-in'));
-        }
-      });
-      chips.forEach((ch) => ch.setAttribute('aria-pressed', String(state[ch.dataset.filterGroup] === ch.dataset.filter)));
-      const active = state.sector || state.discipline;
-      countEl.textContent = `${shown} ${shown === 1 ? 'project' : 'projects'}` + (active ? ` in ${[state.sector, state.discipline].filter(Boolean).join(' and ')}` : '');
-      emptyEl.hidden = shown !== 0;
-      resetBtns[0].hidden = !active;
-      try {
-        sessionStorage.setItem(KEY, JSON.stringify(state));
-      } catch (e) {}
-    };
-
-    chips.forEach((ch) =>
-      ch.addEventListener('click', () => {
-        const g = ch.dataset.filterGroup;
-        state[g] = state[g] === ch.dataset.filter ? '' : ch.dataset.filter;
-        apply();
-      }),
-    );
-    resetBtns.forEach((b) =>
-      b.addEventListener('click', () => {
-        state.sector = '';
-        state.discipline = '';
-        apply();
-      }),
-    );
-
-    const fromHash = () => {
-      const h = location.hash.slice(1);
-      const chip = chips.find((c) => c.dataset.hash === h);
-      if (chip) {
-        state.sector = '';
-        state.discipline = '';
-        state[chip.dataset.filterGroup] = chip.dataset.filter;
-        return true;
-      }
-      return false;
-    };
-    if (!fromHash()) {
-      try {
-        Object.assign(state, JSON.parse(sessionStorage.getItem(KEY) || '{}'));
-      } catch (e) {}
-    }
-    window.addEventListener('hashchange', () => fromHash() && apply());
-    apply();
-  }
-
 
   /* ---------- Sliding images inside project cards ---------- */
   const slideBoxes = [...document.querySelectorAll('[data-card-slides]')];
@@ -266,7 +193,7 @@
       if (v('fullName').length < 2) errors.fullName = 'Please enter your full name.';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) errors.email = 'Please enter a valid email address.';
       if (!v('sector')) errors.sector = 'Please choose a project type.';
-      if (!form.querySelectorAll('input[name="services"]:checked').length) errors.services = 'Please choose at least one service.';
+      if (!form.querySelectorAll('input[name="services"]:checked:not([data-support])').length) errors.services = 'Please choose architecture, interior, landscape or all three.';
       if (v('description').length < 20) errors.description = 'Please describe the project in at least 20 characters.';
       if (v('phone') && !/^[+()\d\s.-]{6,40}$/.test(v('phone'))) errors.phone = 'Please enter a valid phone number.';
       return errors;
