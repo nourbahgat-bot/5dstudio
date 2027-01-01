@@ -1,4 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>wall</title><style>body{margin:0;background:#888;display:flex;gap:6px;height:100vh;overflow:hidden}div{position:relative;overflow:hidden;flex:none;height:100vh}iframe{position:absolute;left:0;border:0;transform-origin:0 0}</style><body inert><script>
-const [w,l]=decodeURIComponent(location.hash).slice(1).split('|');const P=l.split(',').map(x=>x.split(':')),C=P.reduce((a,x)=>a+ +x[1],0),W=+w,cw=(innerWidth-6*C)/C,k=cw/W,h=innerHeight/k;
-for(const [p,c,s] of P)for(let i=+(s||0);i<+(s||0)+ +c;i++){const d=document.createElement('div');d.style.width=cw+'px';const f=document.createElement('iframe');f.src=p+'.html'+location.search;f.width=W;f.height=h*(i+1);f.style.transform='scale('+k+')';f.style.top=-(i*h*k)+'px';d.append(f);document.body.append(d)}
-</script>

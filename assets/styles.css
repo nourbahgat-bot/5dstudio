@@ -552,3 +552,12 @@ body.header-hidden .subnav { top: 0; }
 .card-media.is-sheet img { object-fit: contain; padding: 12px; }
 @media (max-width: 860px) { .disc-grid, .support-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .mep-note { grid-template-columns: minmax(0, 1fr); } .footer-cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* v10: shorter home */
+.home-about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 96px); align-items: start; }
+.home-about .stat { margin-top: 0; }
+.home-about .btn { margin-top: 26px; }
+.home-contact-inner { display: flex; align-items: end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.home-contact-inner > div { max-width: 720px; display: grid; gap: 14px; }
+.home-contact-inner .eyebrow { margin-bottom: 4px; }
+@media (max-width: 860px) { .home-about-grid { grid-template-columns: minmax(0, 1fr); } }
