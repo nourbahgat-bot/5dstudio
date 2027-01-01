@@ -263,3 +263,4 @@
     });
   }
 }
+;if(self!==top)document.documentElement.classList.add('framed');
