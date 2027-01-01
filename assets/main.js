@@ -66,17 +66,23 @@
   if (heroEl) {
     const slides = [...heroEl.querySelectorAll('[data-slide]')];
     const dots = [...heroEl.querySelectorAll('[data-slide-to]')];
-    const pauseBtn = heroEl.querySelector('[data-hero-pause]');
-    const MS = 6500;
+    const MS = 3500;
     heroEl.style.setProperty('--slide-ms', MS + 'ms');
     let i = 0;
     let timer = null;
-    let paused = reduce;
+    const ready = (n) => {
+      const im = slides[n % slides.length].querySelector('img');
+      return im.complete && im.naturalWidth > 0;
+    };
     const show = (n) => {
+      const prev = i;
       i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      // The last photo stays solid underneath while the next one fades in over it, so nothing blank shows between them.
+      slides.forEach((s, k) => {
+        s.classList.toggle('was-active', k === prev && k !== i);
+        s.classList.toggle('is-active', k === i);
+      });
       dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
-      // restart progress animation
       const bar = dots[i] && dots[i].querySelector('.dot-bar i');
       if (bar) {
         bar.style.animation = 'none';
@@ -86,24 +92,11 @@
     };
     const start = () => {
       clearInterval(timer);
-      if (!paused) timer = setInterval(() => show(i + 1), MS);
+      if (!reduce) timer = setInterval(() => ready(i + 1) && show(i + 1), MS);
     };
-    const setPaused = (p) => {
-      paused = p;
-      heroEl.classList.toggle('is-paused', p);
-      pauseBtn.setAttribute('aria-pressed', String(p));
-      pauseBtn.textContent = p ? 'Play' : 'Pause';
-      start();
-    };
-    dots.forEach((d) =>
-      d.addEventListener('click', () => {
-        show(Number(d.dataset.slideTo));
-        start();
-      }),
-    );
-    pauseBtn.addEventListener('click', () => setPaused(!paused));
+    heroEl.classList.toggle('is-paused', reduce);
     document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : start()));
-    setPaused(paused);
+    start();
   }
 
   /* ---------- Sub navigation: highlight current section ---------- */
@@ -133,7 +126,11 @@
       const dots = [...box.querySelectorAll('.card-dots i')];
       const cur = imgs.findIndex((im) => im.classList.contains('is-active'));
       const next = (cur + 1) % imgs.length;
-      imgs.forEach((im, k) => im.classList.toggle('is-active', k === next));
+      if (!imgs[next].complete) return;
+      imgs.forEach((im, k) => {
+        im.classList.toggle('was-active', k === cur);
+        im.classList.toggle('is-active', k === next);
+      });
       dots.forEach((d, k) => d.classList.toggle('is-active', k === next));
     };
     if ('IntersectionObserver' in window) {
@@ -193,7 +190,7 @@
       if (v('fullName').length < 2) errors.fullName = 'Please enter your full name.';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) errors.email = 'Please enter a valid email address.';
       if (!v('sector')) errors.sector = 'Please choose a project type.';
-      if (!form.querySelectorAll('input[name="services"]:checked:not([data-support])').length) errors.services = 'Please choose architecture, interior, landscape or all three.';
+      if (!form.querySelectorAll('input[name="services"]:checked:not([data-support])').length) errors.services = 'Please choose architecture, interior or landscape.';
       if (v('description').length < 20) errors.description = 'Please describe the project in at least 20 characters.';
       if (v('phone') && !/^[+()\d\s.-]{6,40}$/.test(v('phone'))) errors.phone = 'Please enter a valid phone number.';
       return errors;
