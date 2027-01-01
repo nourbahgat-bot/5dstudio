@@ -552,3 +552,5 @@ body.header-hidden .subnav { top: 0; }
 .card-media.is-sheet img { object-fit: contain; padding: 12px; }
 @media (max-width: 860px) { .disc-grid, .support-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .mep-note { grid-template-columns: minmax(0, 1fr); } .footer-cols { grid-template-columns: minmax(0, 1fr); } }
+.js .reveal,.js .reveal-img{opacity:1!important;transform:none!important;clip-path:none!important}.js .reveal-img img{transform:none!important}
+.hero{min-height:820px!important}.site-header,.subnav{position:static!important;transform:none!important}
