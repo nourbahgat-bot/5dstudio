@@ -561,3 +561,12 @@ body.header-hidden .subnav { top: 0; }
 .home-contact-inner > div { max-width: 720px; display: grid; gap: 14px; }
 .home-contact-inner .eyebrow { margin-bottom: 4px; }
 @media (max-width: 860px) { .home-about-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* v11: each page holds only its own content */
+.hero .btn-row { align-items: center; column-gap: 28px; }
+.hero-link { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--white); font-weight: 700; text-decoration: none; }
+.hero-link span { font-weight: 400; color: var(--grey); }
+.hero-link .arrow { width: 20px; height: 20px; transition: transform 0.3s var(--ease); }
+.hero-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hero-link:hover .arrow { transform: translateX(4px); }
+.next-page { display: flex; justify-content: flex-end; margin-top: clamp(40px, 5vw, 72px); }
